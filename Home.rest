@@ -1,0 +1,68 @@
+Goal
+~~~~
+
+The goal of this activity is to implement a tool in Python that given a PID, will retrieve the contents and create a local copy of the content in a consistent way that is compliant with the Metacat implementation of BagIt serialization for content.
+
+The tool should leverage the DataONE APIs for resolving content, parsing resource maps, and retrieving objects from the respective repositories. It should be written in a modular fashion so that it may be incorporated into other applications.
+
+An initial target application will be to provide a package retrieval and serialization mechanism that can be leverage by ONEDrive to represent content on the file system.
+
+Background
+~~~~~~~~~~
+
+As described in "Data Packaging" ( http://releases.dataone.org/online/api-documentation-v1.2.0/design/DataPackage.html ), content in DataONE is made up of discrete units of information ("objects") that can be categorized into three groups:
+    
+1. Data
+
+Data is information about some topic. It is generally in a format intended for machine processing.
+
+2. Metadata
+
+Metadata objects describe one or more data objects. A metadata object is typically in a community agreed format and contains information that is intended for both human and machine processing.
+
+3. Resource Maps
+
+Resource Map objects are RDF documents that describe the relationships between data and metadata objects (i.e. provides an assertion that a particular metadata object describes some data object, and also that the data object is described by the metadata).
+
+All objects have a unique identifier (PID, persistent identifier) that can always be used to retrieve exactly the same object (i.e. the same exact byte stream).
+
+The combination of data, metadata, and resource map objects forms a data package. Given a resource map, an application will be able to process the information contained therein, and discern the data and metadata objects that together form a particular data package. Hence, given the PID for a resource map, an application can parse the resource map to find the PIDs for the corresponding data and metadata, and retrieve those objects.
+
+The "Data Packaging" document describes a method of serialization called BagIt which is already implemented by the Metacat application that participates in DataONE as a Member Node software solution.
+
+
+Examples
+~~~~~~~~
+
+Example 1. Complete Package
+
+Given an identifier for a resource map available on the KNB Member Node, the package can be downloaded as a .zip file with internal structure that conforms to the BagIt specificiation::
+
+  PID="resourceMap_6000141086_2.3.4"
+  URL="https://knb.ecoinformatics.org/knb/d1/mn/package/resourceMap_6000141086_2.3.4"
+
+Returns:
+    resourceMap_6000141086_2_3_4.zip
+
+Structure:
+    - resourceMap_6000141086_2_3_4
+      - bag-info.txt
+      - bagit.txt
+      - manifest-md5.txt
+      - pid-mapping.txt
+      - tagmanifest-md5.txt
+      - data
+        - doi_10.5063_AA_6000141086_2.3.4-METADATA.xml
+        - doi_10.5063_AA_6000141086_2.7.2-__.csv
+        - doi_10.5063_AA_6000141086_2.8.1-__.csv
+        - resourceMap_6000141086_2.3.4-RESOURCE.rdf
+
+For this implementation, the python tool will create an equivalent directory structure, though with possibly different names for the components in the data directory
+
+
+Resources
+
+* BagIt python library: https://github.com/libraryofcongress/bagit-python
+* Package parsing example: https://repository.dataone.org/software/cicore/trunk/d1_libclient_python/src/examples/get_and_display_data_package.py
+* Data Packaging document: http://releases.dataone.org/online/api-documentation-v1.2.0/design/DataPackage.html
+
