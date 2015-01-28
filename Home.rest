@@ -44,7 +44,8 @@ Given an identifier for a resource map available on the KNB Member Node, the pac
 Returns:
     resourceMap_6000141086_2_3_4.zip
 
-Structure:
+Structure::
+
     - resourceMap_6000141086_2_3_4
       - bag-info.txt
       - bagit.txt
