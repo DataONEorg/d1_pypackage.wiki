@@ -61,6 +61,7 @@ For this implementation, the python tool will create an equivalent directory str
 
 
 Resources
+~~~~~~~~~
 
 * BagIt python library: https://github.com/libraryofcongress/bagit-python
 * Package parsing example: https://repository.dataone.org/software/cicore/trunk/d1_libclient_python/src/examples/get_and_display_data_package.py
